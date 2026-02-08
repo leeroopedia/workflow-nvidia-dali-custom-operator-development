@@ -1,0 +1,9 @@
+# NVIDIA DALI - install the appropriate version for your CUDA toolkit
+# See: https://docs.nvidia.com/deeplearning/dali/user-guide/docs/installation.html
+# Example for CUDA 12.x:
+# pip install nvidia-dali-cuda120
+#
+# For CUDA 11.x:
+# pip install nvidia-dali-cuda110
+
+numpy>=1.20.0

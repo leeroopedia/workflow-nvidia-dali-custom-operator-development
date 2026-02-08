@@ -1,0 +1,27 @@
+# Default configuration for custom DALI operator pipelines.
+#
+# Override values on the command line or copy this file and modify as needed.
+
+# Build settings
+build:
+  cuda_architectures: "80;90"    # Target GPU architectures (semicolon-separated)
+  cpp_standard: 20               # C++ standard version
+
+# NaiveHistogram operator defaults
+naive_histogram:
+  n_bins: 24                     # Number of histogram bins
+  description: >
+    Computes a histogram of pixel intensities for single-channel images.
+    Each pixel is assigned to bin = (pixel_value % n_bins).
+
+# Pipeline execution defaults
+pipeline:
+  batch_size: 4                  # Samples per mini-batch
+  num_threads: 4                 # CPU worker threads for data loading
+  device_id: 0                   # GPU device index
+  image_type: "GRAY"             # Image type for histogram (GRAY for single-channel)
+
+# Validation settings
+validation:
+  batch_size: 4                  # Batch size for validation runs
+  compare_against: "numpy"       # Reference implementation to compare against
